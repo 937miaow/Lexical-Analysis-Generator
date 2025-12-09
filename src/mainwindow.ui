@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1280</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Task1 词法分析器生成器</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <widget class="QGroupBox" name="regexGroupBox">
+      <property name="title">
+       <string>正则定义</string>
+      </property>
+      <layout class="QGridLayout" name="gridLayout">
+       <item row="0" column="0">
+        <widget class="QLabel" name="labelRegexPath">
+         <property name="text">
+          <string>定义文件</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QLineEdit" name="regexFilePathEdit">
+         <property name="readOnly">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="2">
+        <widget class="QPushButton" name="openRegexButton">
+         <property name="text">
+          <string>打开...</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="3">
+        <widget class="QPushButton" name="saveRegexButton">
+         <property name="text">
+          <string>保存</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="4">
+        <widget class="QPushButton" name="tinyPresetButton">
+         <property name="text">
+          <string>加载 TINY 预设</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="labelCodePath">
+         <property name="text">
+          <string>生成的代码</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QLineEdit" name="codeFilePathEdit">
+         <property name="readOnly">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="2">
+        <widget class="QPushButton" name="exportCodeButton">
+         <property name="text">
+          <string>导出代码...</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="3" colspan="2">
+        <widget class="QPushButton" name="runPipelineButton">
+         <property name="text">
+          <string>运行流水线</string>
+         </property>
+         <property name="toolTip">
+          <string>执行 regex-&gt;NFA-&gt;DFA-&gt;MinDFA-&gt;Code 流水线</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="0" colspan="5">
+        <widget class="QPlainTextEdit" name="regexEditor">
+         <property name="placeholderText">
+          <string># 在此编写 name=regex 正则定义</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+      <widget class="QGroupBox" name="sampleGroupBox">
+      <property name="title">
+       <string>样例词法分析</string>
+       </property>
+       <layout class="QGridLayout" name="gridLayoutSample">
+        <item row="0" column="0">
+         <widget class="QLabel" name="labelSamplePath">
+          <property name="text">
+           <string>源程序</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QLineEdit" name="sampleFilePathEdit">
+          <property name="readOnly">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="2">
+         <widget class="QPushButton" name="browseSampleButton">
+          <property name="text">
+           <string>浏览...</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QLabel" name="labelOutputPath">
+          <property name="text">
+           <string>Token 输出</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QLineEdit" name="outputFilePathEdit">
+          <property name="readOnly">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="2">
+         <widget class="QPushButton" name="browseOutputButton">
+          <property name="text">
+           <string>浏览...</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="0" colspan="3">
+         <widget class="QPushButton" name="tokenizeButton">
+          <property name="text">
+           <string>执行词法分析</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+    </item>
+    <item>
+     <widget class="QTabWidget" name="resultTabs">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="nfaTab">
+      <attribute name="title">
+       <string>NFA 状态表</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayoutNfa">
+        <item>
+         <widget class="QTableWidget" name="nfaTable"/>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="dfaTab">
+      <attribute name="title">
+       <string>DFA 状态表</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayoutDfa">
+        <item>
+         <widget class="QTableWidget" name="dfaTable"/>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="minDfaTab">
+      <attribute name="title">
+       <string>最小 DFA 状态表</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayoutMinDfa">
+        <item>
+         <widget class="QTableWidget" name="minDfaTable"/>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="codeTab">
+      <attribute name="title">
+       <string>生成代码</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayoutCode">
+        <item>
+         <widget class="QPlainTextEdit" name="codePreview">
+          <property name="readOnly">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tokenTab">
+      <attribute name="title">
+       <string>Token 列表</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayoutTokens">
+        <item>
+         <widget class="QTableWidget" name="tokenTable"/>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="logTab">
+      <attribute name="title">
+       <string>日志</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayoutLogs">
+        <item>
+         <widget class="QPlainTextEdit" name="logConsole">
+          <property name="readOnly">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1280</width>
+     <height>22</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

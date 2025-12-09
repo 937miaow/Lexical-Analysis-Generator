@@ -1,0 +1,6 @@
+{ sample2.tny - mixed tokens }
+write 123 + 456;
+write {this is a comment} 78 * (90 - 12);
+if writeVar <> readVar then
+  read writeVar;
+end;

@@ -1,0 +1,6 @@
+{ sample1.tny - repeat-until loop }
+repeat
+  read num;
+  write num;
+  num := num - 1;
+until num = 0;
